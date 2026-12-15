@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: campus-virtual
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/campus_diesel_db}
+    username: ${DB_USER:diesel_admin}
+    password: "${DB_PASSWORD:diesel_secret_dev}"
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Lima
+  flyway:
+    enabled: false
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 3000
+          timeout: 3000
+          writetimeout: 3000
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 110MB
+
+server:
+  forward-headers-strategy: framework
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    whitelabel:
+      enabled: false
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+
+campus:
+  seguridad:
+    sesion-minutos: 30
+    bloqueo-minutos: 15
+    max-intentos-fallidos: 5
+    recuperacion-minutos: 60
+  correo:
+    desde: campus@dieselmendoza.pe
+    nombre: Campus Virtual Diesel Mendoza
+  contenidos:
+    directorio: ./uploads/contenidos
+  constancias:
+    anticipacion-recordatorio-dias: ${CAMPUS_RECORDATORIO_DIAS:15}

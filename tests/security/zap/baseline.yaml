@@ -1,0 +1,40 @@
+env:
+  contexts:
+    - name: campus-virtual
+      urls:
+        - http://localhost:8080
+      includePaths:
+        - http://localhost:8080.*
+      excludePaths:
+        - http://localhost:8080/assets/.*
+      authentication:
+        method: json
+        parameters:
+          loginPageUrl: http://localhost:8080/login
+          loginRequestUrl: http://localhost:8080/api/auth/login
+          loginRequestBody: '{"correo":"carlos.mendoza@dieselmendoza.pe","password":"Taller2026!"}'
+        verification:
+          method: response
+          loggedInRegex: '"autenticado"\s*:\s*true|"nombreCompleto"'
+          loggedOutRegex: NO_AUTENTICADO
+jobs:
+  - type: spider
+    parameters:
+      context: campus-virtual
+      maxDuration: 3
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: tests/security/zap
+      reportFile: informe-zap
+    risks:
+      - high
+      - medium
+      - low
+      - info

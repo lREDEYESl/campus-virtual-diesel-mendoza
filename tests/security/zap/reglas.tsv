@@ -1,0 +1,13 @@
+# Reglas base OWASP ZAP para el Campus Virtual.
+# 0 IGNORE, 1 INFO, 2 LOW, 3 MEDIUM. Umbral por id de plugin.
+10020	WARN	(WSTG-INFO-02) X-Frame-Options ausente o permisivo
+10021	WARN	(WSTG-CONF-12) X-Content-Type-Options ausente
+10038	WARN	(WSTG-CONF-07) Content-Security-Policy ausente o débil
+10035	WARN	(WSTG-CONF-06) Cookie sin marca HttpOnly
+10054	FAIL	(WSTG-CONF-06) Cookie sin marca Secure en HTTPS
+40012	WARN	(WSTG-SESS-02) Cookie de sesión sin SameSite
+40018	FAIL	(WSTG-INPV-12) Inyección SQL
+40014	FAIL	(WSTG-INPV-01) Cross-Site Scripting reflejado
+40016	FAIL	(WSTG-INPV-02) Cross-Site Scripting persistente
+90019	WARN	(WSTG-CRYP-03) Cabecera HSTS ausente en HTTPS
+10106	INFO	(WSTG-INFO-08) Divulgación de versión del servidor

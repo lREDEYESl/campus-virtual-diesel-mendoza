@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:campus_diesel;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          connectiontimeout: 800
+          timeout: 800
+          writetimeout: 800
+
+server:
+  servlet:
+    session:
+      timeout: 30m
+
+campus:
+  seguridad:
+    limite-auth-por-minuto: 5000
+    limite-publico-por-minuto: 5000
+  contenidos:
+    directorio: ${java.io.tmpdir}/campus-contenidos-test
